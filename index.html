@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayed | Web Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0f172a;
+    --text: #ffffff;
+    --card: #1e293b;
+    --accent: #38bdf8;
+}
+
+.light {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --card: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+}
+
+.toggle {
+    cursor: pointer;
+    padding: 8px 15px;
+    background: var(--accent);
+    border-radius: 5px;
+    color: black;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 1s ease-in;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero span {
+    color: var(--accent);
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* PROJECTS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    background: var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+    color: black;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h3>Sayed</h3>
+    <div class="toggle" onclick="toggleMode()">Toggle Mode</div>
+</nav>
+
+<div class="hero">
+    <h1>Hi, I'm <span>Sayed</span></h1>
+    <p>Modern Web Developer | Responsive & Clean Design</p>
+</div>
+
+<section>
+    <h2>About Me</h2>
+    <p style="text-align:center;">
+        I build modern, fast, and responsive websites that help businesses grow online.
+    </p>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="projects">
+
+        <div class="card">
+            <h3>Business Website</h3>
+            <p>Responsive website for a company.</p>
+        </div>
+
+        <div class="card">
+            <h3>Portfolio</h3>
+            <p>Clean personal portfolio design.</p>
+        </div>
+
+        <div class="card">
+            <h3>Landing Page</h3>
+            <p>High converting landing page UI.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact">
+    <h2>Contact</h2>
+    <p>zamansayed42@gmail.com</p>
+    <a href="https://www.linkedin.com/in/sayed-zaman-3413553a2" class="btn">LinkedIn</a>
+</section>
+
+<script>
+// DARK MODE TOGGLE
+function toggleMode() {
+    document.body.classList.toggle("light");
+}
+
+// SCROLL ANIMATION
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    let trigger = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        let top = card.getBoundingClientRect().top;
+        if (top < trigger) {
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
